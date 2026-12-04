@@ -1,6 +1,6 @@
 name: arturo
-base: core22
-version: '0.10.0'
+base: core24
+version: '0.11.0'
 summary: Simple, expressive & portable programming language
 description: |
   Arturo is a simple, modern programming language with a focus on
@@ -12,9 +12,9 @@ description: |
 grade: stable
 confinement: strict
 
-architectures:
-  - build-on: amd64
-  - build-on: arm64
+platforms:
+  amd64:
+  arm64:
 
 apps:
   arturo:
@@ -23,10 +23,6 @@ apps:
       - home
       - network
       - network-bind
-      - desktop
-      - desktop-legacy
-      - wayland
-      - x11
 
 parts:
   arturo:
@@ -35,13 +31,8 @@ parts:
       - unzip
       - curl
     override-pull: |
-      curl -L -o arturo.zip "https://github.com/arturo-lang/arturo/releases/download/v0.10.0/arturo-0.10.0-linux-${CRAFT_ARCH_BUILD_FOR}.zip"
+      curl -L -o arturo.zip "https://github.com/arturo-lang/arturo/releases/download/v0.11.0/arturo-0.11.0-linux-${CRAFT_ARCH_BUILD_FOR}.zip"
       unzip arturo.zip
     override-build: |
       mkdir -p $CRAFT_PART_INSTALL/bin
       cp arturo $CRAFT_PART_INSTALL/bin/
-    stage-packages:
-      - libgmp10
-      - libmpfr6
-      - libwebkit2gtk-4.1-0
-      - libgtk-3-0
