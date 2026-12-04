@@ -1,5 +1,5 @@
 name: arturo
-base: core22
+base: core24
 version: '0.11.0'
 summary: Simple, expressive & portable programming language
 description: |
