@@ -23,10 +23,6 @@ apps:
       - home
       - network
       - network-bind
-      - desktop
-      - desktop-legacy
-      - wayland
-      - x11
 
 parts:
   arturo:
@@ -40,8 +36,3 @@ parts:
     override-build: |
       mkdir -p $CRAFT_PART_INSTALL/bin
       cp arturo $CRAFT_PART_INSTALL/bin/
-    stage-packages:
-      - libgmp10
-      - libmpfr6
-      - libwebkit2gtk-4.1-0
-      - libgtk-3-0
